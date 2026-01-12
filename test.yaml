@@ -1,0 +1,55 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tiledesk-dashboard-ingress
+  namespace: tiledesk
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/websocket-services: chat21-server
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+    http:
+      paths:
+      - path: /dashboard(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: tiledesk-dashboard
+            port:
+              number: 80
+
+      - path: /chat21-ionic(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: chat21-ionic
+            port:
+              number: 80
+
+      - path: /chat21-web-widget(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: chat21-web-widget
+            port:
+              number: 80
+
+      - path: /chatapi(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: chat21-server
+            port:
+              number: 3000
+
+      - path: /ws(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: chat21-server
+            port:
+              number: 3000

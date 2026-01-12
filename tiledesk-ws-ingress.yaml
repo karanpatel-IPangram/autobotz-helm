@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tiledesk-ws-ingress
+  namespace: tiledesk
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/enable-websocket: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+    secretName: tiledesk-selfsigned-tls
+  rules:
+  - host: aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+    http:
+      paths:
+      - path: /mqws
+        pathType: Prefix
+        backend:
+          service:
+            name: tiledesk-server
+            port:
+              number: 80

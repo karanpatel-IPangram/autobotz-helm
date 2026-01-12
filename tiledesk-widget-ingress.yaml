@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tiledesk-widget-ingress
+  namespace: tiledesk
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+    secretName: tiledesk-selfsigned-tls
+  rules:
+  - host: aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+    http:
+      paths:
+      - path: /widget(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: tiledesk-webwidget
+            port:
+              number: 80
+      # Root fallback
+      # - path: /
+      #   pathType: Prefix
+      #   backend:
+      #     service:
+      #       name: tiledesk-webwidget
+      #       port:
+      #         number: 80

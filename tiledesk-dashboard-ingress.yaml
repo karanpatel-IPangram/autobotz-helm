@@ -1,0 +1,145 @@
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: tiledesk-dashboard-ingress
+#   namespace: tiledesk
+#   annotations:
+#     nginx.ingress.kubernetes.io/use-regex: "true"
+#     nginx.ingress.kubernetes.io/rewrite-target: /$2
+#     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+#     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+# spec:
+#   ingressClassName: nginx
+
+#   tls:
+#   - hosts:
+#     - aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+#     secretName: tiledesk-selfsigned-tls
+
+#   rules:
+#   - host: aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+#     http:
+#       paths:
+
+#       # # ✅ Web Widget (Angular, needs rewrite)
+#       # - path: /widget(/|$)(.*)
+#       #   pathType: ImplementationSpecific
+#       #   backend:
+#       #     service:
+#       #       name: tiledesk-webwidget
+#       #       port:
+#       #         number: 80
+
+#       # # Chat21 Ionic
+#       # - path: /chat21-ionic(/|$)(.*)
+#       #   pathType: ImplementationSpecific
+#       #   backend:
+#       #     service:
+#       #       name: chat21-ionic
+#       #       port:
+#       #         number: 80
+
+#       # Dashboard
+#       - path: /dashboard(/|$)(.*)
+#         pathType: ImplementationSpecific
+#         backend:
+#           service:
+#             name: tiledesk-dashboard
+#             port:
+#               number: 80
+
+#       # Root fallback
+#       - path: /
+#         pathType: Prefix
+#         backend:
+#           service:
+#             name: tiledesk-dashboard
+#             port:
+#               number: 80
+
+
+
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tiledesk-dashboard-ingress
+  namespace: tiledesk
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx
+
+  tls:
+  - hosts:
+    - aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+    secretName: tiledesk-selfsigned-tls
+
+  rules:
+  - host: aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+    http:
+      paths:
+      # Dashboard
+      - path: /dashboard(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: tiledesk-dashboard
+            port:
+              number: 80
+
+      # Root fallback (SPA refresh support)
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: tiledesk-dashboard
+            port:
+              number: 80
+
+
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: tiledesk-dashboard-ingress
+#   namespace: tiledesk
+#   annotations:
+#     nginx.ingress.kubernetes.io/use-regex: "true"
+#     nginx.ingress.kubernetes.io/rewrite-target: /$2 
+#     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+#     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"     
+# spec:
+#   ingressClassName: nginx
+#   tls:
+#   - hosts:
+#     - aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+#     secretName: tiledesk-selfsigned-tls
+#   rules:
+#   - host: aed871f90a974464580f20e7ecd7c047-857478448.us-east-1.elb.amazonaws.com
+#     http:
+#       paths:
+#       - path: /widget(/|$)(.*)
+#         pathType: ImplementationSpecific
+#         backend:
+#           service:
+#             name: tiledesk-webwidget
+#             port:
+#               number: 80
+
+#       - path: /dashboard(/|$)(.*)
+#         pathType: ImplementationSpecific
+#         backend:
+#           service:
+#             name: tiledesk-dashboard
+#             port:
+#               number: 80
+#       # Root fallback
+#       - path: /
+#         pathType: Prefix
+#         backend:
+#           service:
+#             name: tiledesk-dashboard
+#             port:
+#               number: 80              
